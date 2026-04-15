@@ -5,7 +5,9 @@ import path from "path";
 const adminPort = Number(process.env.ADMIN_PORT || 8081);
 const adminPreviewPort = Number(process.env.ADMIN_PREVIEW_PORT || 4174);
 const backendPort = Number(process.env.BACKEND_PORT || 4000);
-const adminBase = process.env.ADMIN_BASE_PATH || "/admin/";
+// On Vercel the admin deploys as its own project at root → base must be "/"
+// In local dev it's proxied under /admin/ by the storefront dev server → base = "/admin/"
+const adminBase = process.env.ADMIN_BASE_PATH || (process.env.VERCEL ? "/" : "/admin/");
 
 function createAdminBaseRedirectPlugin(basePath: string) {
   const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
